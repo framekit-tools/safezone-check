@@ -8,7 +8,7 @@
 
 ## Live App & Pro Pack
 - **Live Free Checker:** https://framekit-tools.github.io/safezone-check/
-- **SafeZoneCheck Pro Pack ($12):** Available on Lemon Squeezy (link updated on store launch)
+- **SafeZoneCheck Pro Pack ($12):** [Get on itch.io](https://framekit.itch.io/safezone-check-pro)
 
 ## Deploy to GitHub Pages (2 Minutes)
 1. Push `safezone-check/` to a GitHub repo.

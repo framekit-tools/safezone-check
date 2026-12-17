@@ -21,10 +21,10 @@ try {
     const outPng = path.join(overlaysDir, `${key}-safezone-1080x1920.png`);
     const filters = ['format=rgba'];
     for (const dz of platform.dangerRects) {
-      filters.push(`drawbox=x=${dz.x}:y=${dz.y}:w=${dz.w}:h=${dz.h}:color=red@0.35:t=fill`);
+      filters.push(`drawbox=x=${dz.x}:y=${dz.y}:w=${dz.w}:h=${dz.h}:color=0xFF3B30@0.34:t=fill`);
     }
     const s = platform.safeRect;
-    filters.push(`drawbox=x=${s.x}:y=${s.y}:w=${s.w}:h=${s.h}:color=0x10B981@0.95:t=6`);
+    filters.push(`drawbox=x=${s.x}:y=${s.y}:w=${s.w}:h=${s.h}:color=0xC6F135@0.95:t=6`);
 
     execFileSync(
       'ffmpeg',

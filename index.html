@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeZoneCheck — 9:16 Video Safe-Zone &amp; Caption Tester</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <strong>SafeZoneCheck</strong>
+      <span class="tag">100% Local Browser Tool</span>
+    </div>
+    <div class="privacy-pill">Zero uploads — media never leaves your device</div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-panel">
+      <div class="dropbar" id="dropzone">
+        <input type="file" id="fileInput" accept="video/*,image/*" hidden>
+        <button type="button" class="btn primary" id="pickFileBtn">Drop or Choose Video / Image</button>
+        <button type="button" class="btn" id="sampleBtn">Load Sample Preview</button>
+      </div>
+
+      <div class="phone-frame">
+        <div class="viewport" id="viewport">
+          <canvas id="bgCanvas" width="1080" height="1920"></canvas>
+          <video id="videoEl" playsinline muted loop hidden></video>
+          <img id="imgEl" alt="Preview" hidden>
+          <canvas id="overlayCanvas" width="1080" height="1920"></canvas>
+        </div>
+      </div>
+
+      <div class="playback" id="playbackBar" hidden>
+        <button type="button" class="btn small" id="playBtn">Play / Pause</button>
+        <input type="range" id="scrubRange" min="0" max="100" value="0" step="0.1">
+        <span id="timeLabel">0.0s</span>
+      </div>
+    </section>
+
+    <section class="controls-panel">
+      <div class="card">
+        <h2>1. Target Platform</h2>
+        <div class="platform-tabs" id="platformTabs">
+          <button type="button" class="tab active" data-platform="tiktok">TikTok</button>
+          <button type="button" class="tab" data-platform="reels">IG Reels</button>
+          <button type="button" class="tab" data-platform="shorts">YT Shorts</button>
+          <button type="button" class="tab" data-platform="shopee">Shopee Video</button>
+        </div>
+        <div class="row">
+          <label>Overlay Opacity <span id="opacityVal">65%</span></label>
+          <input type="range" id="opacityRange" min="15" max="95" value="65">
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="showSafeBox" checked>
+          <span>Show Green Safe-Zone Box &amp; Danger Labels</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>2. Live Hook &amp; Caption Collision Check</h2>
+          <span class="status-badge safe" id="collisionBadge">SAFE</span>
+        </div>
+        <label>Top Hook Text</label>
+        <input type="text" id="hookInput" value="Stop scrolling! Check this 3-second test">
+        <label>Caption Line (tested against UI danger zones)</label>
+        <input type="text" id="captionInput" value="Clean captions stay inside the green box">
+        <div class="row">
+          <label>Caption Y Position <span id="yVal">1280 px</span></label>
+          <input type="range" id="captionYRange" min="120" max="1820" value="1280">
+        </div>
+        <div class="row">
+          <label>Font Size <span id="sizeVal">58 px</span></label>
+          <input type="range" id="fontSizeRange" min="36" max="92" value="58">
+        </div>
+        <ul class="warnings" id="warningList"></ul>
+      </div>
+
+      <div class="card">
+        <h2>3. Free 1-Click Exports</h2>
+        <div class="export-grid">
+          <button type="button" class="btn primary" id="exportPngBtn">Download Safe-Zone PNG (1080x1920)</button>
+          <button type="button" class="btn" id="exportSrtBtn">Download .SRT</button>
+          <button type="button" class="btn" id="exportAssBtn">Download .ASS (Safe Margins)</button>
+        </div>
+      </div>
+
+      <div class="card pro-card">
+        <h2>Creator Safe-Zone &amp; Caption Pro Pack ($12)</h2>
+        <p>Get 25 transparent 4K overlay PNGs (TikTok, Reels, Shorts, Shopee), CapCut &amp; Premiere Pro template presets, and bilingual kinetic `.ass` styles.</p>
+        <a class="btn accent" href="#gumroad-pro-pack">Get Pro Pack ($12)</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

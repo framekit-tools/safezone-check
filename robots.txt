@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://framekit-tools.github.io/safezone-check/sitemap.xml
